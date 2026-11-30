@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOUVELLE VISION — Générateur d'affiches | AEN Abomey-Calavi</title>
+  <meta name="description" content="Créez et partagez votre affiche personnalisée pour l'équipe NOUVELLE VISION de l'Association des Étudiants de Nikki, section Abomey-Calavi. Membre du bureau ou soutien : en quelques clics.">
+  <meta name="keywords" content="NOUVELLE VISION, AEN, Association des Étudiants de Nikki, Abomey-Calavi, affiche, générateur, campagne, étudiants">
+  <meta name="author" content="Équipe NOUVELLE VISION — AEN Abomey-Calavi">
+  <meta name="theme-color" content="#0A1B3B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NOUVELLE VISION — Générateur d'affiches">
+  <meta property="og:description" content="Une vision pour la renaissance de l'AEN parce que nous ferons de l'AEN notre combat. Créez votre affiche et partagez votre engagement.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/poster.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header" id="accueil">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="NOUVELLE VISION — retour à l'accueil">
+        <img class="brand-logo" src="assets/images/logo-nouvelle-vision.png" alt="">
+        <span class="brand-text">
+          <strong>NOUVELLE VISION</strong>
+          <span>AEN · Abomey-Calavi</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#createur">Créer mon affiche</a>
+        <a href="#partage">Partage</a>
+      </nav>
+      <a class="btn btn-gold btn-small header-cta" href="#createur">Créer mon affiche</a>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-shape hero-shape-one" aria-hidden="true"></div>
+      <div class="hero-shape hero-shape-two" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Association des Étudiants de Nikki (AEN) · Section Abomey-Calavi</p>
+          <h1 id="heroTitle">NOUVELLE <span>VISION</span></h1>
+          <blockquote cite="#accueil">
+            « Une vision pour la renaissance de l'AEN parce que nous ferons de l'AEN notre combat »
+          </blockquote>
+          <p class="hero-motto">Innover aujourd'hui, construire demain</p>
+          <p class="hero-lead">
+            Une équipe, une vision, un engagement. Créez votre affiche officielle et faites entendre
+            votre voix dans la renaissance de l'AEN — section Abomey-Calavi.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#createur">Créer mon affiche <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-light" href="#partage">Comment partager ?</a>
+          </div>
+          <ul class="hero-facts" aria-label="Caractéristiques du générateur">
+            <li><strong>1080 × 1350</strong><span>Format portrait HD</span></li>
+            <li><strong>PNG</strong><span>Export haute qualité</span></li>
+            <li><strong>100 % gratuit</strong><span>Sans compte ni inscription</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-logo-card">
+            <img class="hero-logo" src="assets/images/logo-nouvelle-vision.png" alt="Logo officiel de l'équipe NOUVELLE VISION">
+          </div>
+          <div class="hero-visual-meta">
+            <span class="hero-visual-label">Identité officielle</span>
+            <strong>AEN · Section Abomey-Calavi</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-creator" id="createur" aria-labelledby="creatorTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-top">
+            <img class="generator-logo" src="assets/images/logo-nouvelle-vision.png" alt="Logo NOUVELLE VISION">
+            <p class="eyebrow eyebrow-dark"><span class="dot" aria-hidden="true"></span> Le générateur</p>
+          </div>
+          <h2 id="creatorTitle">Votre affiche, en trois étapes</h2>
+          <p>Choisissez votre engagement, renseignez vos informations, puis téléchargez ou partagez votre affiche. Tout se passe dans votre navigateur.</p>
+        </div>
+
+        <div class="wizard" id="wizard">
+          <div class="wizard-main">
+            <article class="card step" id="stepRole" data-step="role">
+              <div class="step-head">
+                <span class="step-number">01</span>
+                <div>
+                  <h3>Quel est votre engagement ?</h3>
+                  <p>Cette information détermine le modèle d'affiche généré.</p>
+                </div>
+              </div>
+              <form id="roleForm" novalidate>
+                <div class="field">
+                  <label for="roleSelect">Je suis…</label>
+                  <select id="roleSelect" name="role" required aria-describedby="err-role">
+                    <option value="">Sélectionnez une réponse</option>
+                    <option value="bureau">Membre du bureau</option>
+                    <option value="soutien">Je soutiens l'équipe</option>
+                  </select>
+                  <p class="field-error" id="err-role" role="alert"></p>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">Continuer <span aria-hidden="true">→</span></button>
+                </div>
+              </form>
+              <p class="privacy-note">
+                <span aria-hidden="true">◈</span> Aucun compte, aucune connexion. Vos informations servent uniquement à dessiner votre affiche sur cet appareil.
+              </p>
+            </article>
+
+            <article class="card step" id="stepForm" data-step="form" hidden>
+              <div class="step-head">
+                <span class="step-number">02</span>
+                <div>
+                  <h3 id="formTitle">Vos informations</h3>
+                  <p id="formIntro">Renseignez vos informations pour générer votre affiche.</p>
+                </div>
+              </div>
+
+              <form id="memberForm" novalidate hidden>
+                <div class="field">
+                  <span class="field-label" id="memberPhotoLabel">Votre photo</span>
+                  <input class="sr-only" type="file" id="memberPhoto" name="photo" accept="image/*" aria-labelledby="memberPhotoLabel">
+                  <div class="photo-control">
+                    <button class="file-drop" type="button" id="memberPhotoDrop" aria-describedby="memberPhotoHint">
+                      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <rect x="2.5" y="3.5" width="19" height="17" rx="3"></rect>
+                        <circle cx="8.5" cy="9" r="2.3"></circle>
+                        <path d="M3.5 18.5l5.2-5.2 3.1 3.1 3-3 5.7 5.7"></path>
+                      </svg>
+                      <span><strong>Ajouter ma photo</strong><small>JPG, PNG ou WebP · 12 Mo maximum</small></span>
+                    </button>
+                    <img class="photo-thumb" id="memberPhotoThumb" alt="Aperçu de votre photo recadrée" hidden>
+                    <div class="photo-actions">
+                      <button class="link-button" type="button" id="memberPhotoModify" hidden>Modifier le recadrage</button>
+                      <button class="link-button link-button-danger" type="button" id="memberPhotoRemove" hidden>Retirer la photo</button>
+                    </div>
+                  </div>
+                  <p class="field-hint" id="memberPhotoHint">Photo obligatoire · JPG, PNG ou WebP · 12 Mo max.</p>
+                  <p class="field-error" role="alert"></p>
+                </div>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="memberName">Nom</label>
+                    <input type="text" id="memberName" name="name" autocomplete="family-name" maxlength="80" placeholder="Ex. Kossi" required>
+                    <p class="field-error" role="alert"></p>
+                  </div>
+                  <div class="field">
+                    <label for="memberFirstname">Prénoms</label>
+                    <input type="text" id="memberFirstname" name="firstname" autocomplete="given-name" maxlength="120" placeholder="Ex. Ada Gladys" required>
+                    <p class="field-error" role="alert"></p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="memberPosition">Poste convoité</label>
+                  <select id="memberPosition" name="position" required>
+                    <option value="">Choisissez un poste</option>
+                  </select>
+                  <p class="field-hint">La liste des postes se modifie dans <code>assets/js/config.js</code>.</p>
+                  <p class="field-error" role="alert"></p>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-ghost" type="button" data-back-role>Retour</button>
+                  <button class="btn btn-primary" type="button" data-generate>Générer l'aperçu <span aria-hidden="true">→</span></button>
+                </div>
+              </form>
+
+              <form id="supportForm" novalidate hidden>
+                <div class="field">
+                  <span class="field-label" id="supportPhotoLabel">Votre photo <span class="optional">(facultative)</span></span>
+                  <input class="sr-only" type="file" id="supportPhoto" name="photo" accept="image/*" aria-labelledby="supportPhotoLabel">
+                  <div class="photo-control">
+                    <button class="file-drop" type="button" id="supportPhotoDrop" aria-describedby="supportPhotoHint">
+                      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <rect x="2.5" y="3.5" width="19" height="17" rx="3"></rect>
+                        <circle cx="8.5" cy="9" r="2.3"></circle>
+                        <path d="M3.5 18.5l5.2-5.2 3.1 3.1 3-3 5.7 5.7"></path>
+                      </svg>
+                      <span><strong>Ajouter une photo</strong><small>Facultatif · JPG, PNG ou WebP</small></span>
+                    </button>
+                    <img class="photo-thumb" id="supportPhotoThumb" alt="Aperçu de votre photo recadrée" hidden>
+                    <div class="photo-actions">
+                      <button class="link-button" type="button" id="supportPhotoModify" hidden>Modifier le recadrage</button>
+                      <button class="link-button link-button-danger" type="button" id="supportPhotoRemove" hidden>Retirer la photo</button>
+                    </div>
+                  </div>
+                  <p class="field-hint" id="supportPhotoHint">Facultative : sans photo, vos initiales seront affichées.</p>
+                  <p class="field-error" role="alert"></p>
+                </div>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="supportName">Nom</label>
+                    <input type="text" id="supportName" name="name" autocomplete="family-name" maxlength="80" placeholder="Ex. Kossi" required>
+                    <p class="field-error" role="alert"></p>
+                  </div>
+                  <div class="field">
+                    <label for="supportFirstname">Prénoms</label>
+                    <input type="text" id="supportFirstname" name="firstname" autocomplete="given-name" maxlength="120" placeholder="Ex. Ada Gladys" required>
+                    <p class="field-error" role="alert"></p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="supportProfession">Profession</label>
+                  <input type="text" id="supportProfession" name="profession" list="professionList" maxlength="80" placeholder="Ex. Étudiant(e) en génie civil" required>
+                  <datalist id="professionList"></datalist>
+                  <p class="field-error" role="alert"></p>
+                </div>
+                <div class="notice">
+                  Votre affiche portera le texte exact : <strong>« Je soutiens l'équipe NOUVELLE VISION »</strong>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-ghost" type="button" data-back-role>Retour</button>
+                  <button class="btn btn-primary" type="button" data-generate>Générer l'aperçu <span aria-hidden="true">→</span></button>
+                </div>
+              </form>
+            </article>
+
+            <article class="card step" id="stepPreview" data-step="preview" hidden>
+              <div class="step-head">
+                <span class="step-number">03</span>
+                <div>
+                  <h3>Votre affiche est prête</h3>
+                  <p>Vérifiez l'aperçu, puis téléchargez ou partagez-la.</p>
+                </div>
+              </div>
+
+              <div class="preview-layout">
+                <div class="preview-frame">
+                  <canvas id="posterCanvas" width="1080" height="1350" role="img" aria-label="Aperçu de l'affiche générée au format portrait"></canvas>
+                </div>
+                <div class="preview-side">
+                  <p class="preview-status" id="previewStatus" role="status" aria-live="polite">Prêt à générer.</p>
+                  <div class="preview-buttons">
+                    <button class="btn btn-primary" type="button" id="btnDownload">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 18v2h16v-2"></path></svg>
+                      Télécharger le PNG
+                    </button>
+                    <button class="btn btn-green" type="button" id="btnShare">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"></path></svg>
+                      Partager depuis mon appareil
+                    </button>
+                    <button class="btn btn-outline" type="button" id="btnZoom">Agrandir l'aperçu</button>
+                  </div>
+
+                  <div class="share-links">
+                    <p class="share-links-title">Partager le lien</p>
+                    <div class="share-buttons">
+                      <button class="btn btn-whatsapp" type="button" id="btnWhatsapp">WhatsApp</button>
+                      <button class="btn btn-facebook" type="button" id="btnFacebook">Facebook</button>
+                      <button class="btn btn-outline" type="button" id="btnCopy">Copier le message</button>
+                    </div>
+                    <p class="share-url">Lien du site : <code id="shareUrlText"></code></p>
+                  </div>
+
+                  <div class="form-actions form-actions-end">
+                    <button class="btn btn-ghost" type="button" data-back-role>Modifier mes informations</button>
+                    <button class="btn btn-text" type="button" id="btnRestart">Créer une autre affiche</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="card wizard-aside" aria-label="Conseils pour une belle affiche">
+            <div class="wizard-aside-head">
+              <img class="aside-logo" src="assets/images/logo-nouvelle-vision.png" alt="Logo NOUVELLE VISION">
+              <h3>Conseils de l'équipe</h3>
+            </div>
+            <ul class="tips">
+              <li><span aria-hidden="true">✓</span> Choisissez une photo nette, de face et bien éclairée.</li>
+              <li><span aria-hidden="true">✓</span> Le recadrage vous permet de déplacer et zoomer avant de valider.</li>
+              <li><span aria-hidden="true">✓</span> Les noms longs sont réduits automatiquement pour ne jamais déborder.</li>
+              <li><span aria-hidden="true">✓</span> Les logos officiels sont intégrés s'ils sont présents dans <code>assets/images/</code>.</li>
+            </ul>
+            <div class="aside-quote">
+              <p>« Innover aujourd'hui, construire demain »</p>
+              <span>Devise de l'équipe NOUVELLE VISION</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-share" id="partage" aria-labelledby="shareTitle">
+      <div class="container">
+        <div class="section-head section-head-light">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Diffusion</p>
+          <h2 id="shareTitle">Publiez votre engagement</h2>
+          <p>Votre affiche est générée localement : elle n'est envoyée nulle part. À vous de choisir où la partager.</p>
+        </div>
+        <div class="share-cards">
+          <article class="share-card">
+            <span class="share-card-icon" aria-hidden="true">01</span>
+            <h3>Téléchargez</h3>
+            <p>Le bouton « Télécharger le PNG » enregistre l'affiche en 1080 × 1350 px, prête pour les réseaux sociaux.</p>
+          </article>
+          <article class="share-card">
+            <span class="share-card-icon" aria-hidden="true">02</span>
+            <h3>Partagez depuis l'appareil</h3>
+            <p>Sur mobile, « Partager depuis mon appareil » ouvre la feuille de partage du système. Sur ordinateur, le téléchargement prend le relais.</p>
+          </article>
+          <article class="share-card">
+            <span class="share-card-icon" aria-hidden="true">03</span>
+            <h3>Publiez dans vos stories</h3>
+            <p>Le navigateur ne peut pas publier à votre place dans une story ou un statut. WhatsApp et Facebook s'ouvrent avec un message prérempli : ajoutez l'affiche téléchargée, puis publiez vous-même.</p>
+          </article>
+        </div>
+        <p class="share-disclaimer">
+          La publication directe dépend des applications et de leurs autorisations. Aucun compte, aucun mot de passe et aucune donnée partagée entre visiteurs : ce générateur fonctionne entièrement dans votre navigateur.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand-row">
+          <img class="footer-logo" src="assets/images/logo-nouvelle-vision.png" alt="Logo NOUVELLE VISION">
+          <p class="footer-brand">NOUVELLE VISION</p>
+        </div>
+        <p>Association des Étudiants de Nikki (AEN)<br>Section Abomey-Calavi</p>
+      </div>
+      <div>
+        <p class="footer-slogan">« Une vision pour la renaissance de l'AEN parce que nous ferons de l'AEN notre combat »</p>
+        <p class="footer-motto">Innover aujourd'hui, construire demain</p>
+      </div>
+      <div class="footer-nav">
+        <a href="#accueil">Accueil</a>
+        <a href="#createur">Créer mon affiche</a>
+        <a href="#partage">Partage</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Équipe NOUVELLE VISION · AEN Abomey-Calavi</span>
+      <span>Fait avec engagement, pour l'AEN.</span>
+    </div>
+  </footer>
+
+  <div class="modal" id="cropModal" role="dialog" aria-modal="true" aria-labelledby="cropTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="cropTitle">Recadrer votre photo</h2>
+          <p id="cropHint">Positionnez la photo dans le cadre, puis appliquez.</p>
+        </div>
+      </div>
+      <div class="crop-body">
+        <canvas id="cropCanvas" width="640" height="800" aria-label="Zone de recadrage de la photo. Glissez l'image pour la déplacer."></canvas>
+        <div class="crop-controls">
+          <label for="cropZoom">Zoom</label>
+          <input type="range" id="cropZoom" min="100" max="300" step="5" value="100">
+          <output for="cropZoom" id="cropZoomValue">100 %</output>
+          <p>Glissez la photo avec la souris ou le doigt pour ajuster le cadrage.</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" id="cropCancel">Annuler</button>
+        <button class="btn btn-primary" type="button" id="cropApply">Appliquer le recadrage</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomTitle" hidden>
+    <div class="modal-card modal-card-zoom">
+      <div class="modal-head">
+        <h2 id="zoomTitle">Aperçu de votre affiche</h2>
+      </div>
+      <img id="zoomImage" src="" alt="Aperçu agrandi de l'affiche">
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" id="zoomClose" data-close-zoom>Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
