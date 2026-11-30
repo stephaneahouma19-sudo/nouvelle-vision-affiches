@@ -49,24 +49,15 @@
       soutien: "Je soutiens l'équipe"
     },
 
-    // Liste des postes : ajoutez, retirez ou réordonnez librement les entrées.
+    // Liste officielle des postes à pourvoir : exactement 7 options, dans cet ordre.
     positions: [
-      'Président(e)',
-      'Vice-président(e)',
-      'Secrétaire général(e)',
-      'Secrétaire adjoint(e)',
-      'Trésorier(ère)',
-      'Trésorier(ère) adjoint(e)',
-      'Responsable de la communication',
-      'Responsable des affaires sociales',
-      'Responsable de la formation',
-      'Responsable du suivi académique',
-      'Responsable des relations extérieures',
-      'Responsable de la culture',
-      'Responsable des sports et loisirs',
-      'Responsable de l’informatique',
-      'Responsable de la logistique',
-      'Porte-parole'
+      'Vice-Président (01)',
+      'Secrétaire Général (01)',
+      'Trésorier Général Adjoint (01)',
+      'Organisateur (01)',
+      'Commissaire aux comptes 1',
+      'Commissaire aux comptes 2',
+      'Responsable chargé des affaires féminines (01)'
     ],
 
     // Suggestions uniquement : le visiteur peut saisir une autre profession.

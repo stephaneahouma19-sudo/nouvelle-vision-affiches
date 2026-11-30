@@ -1,6 +1,6 @@
 # NOUVELLE VISION — Générateur d'affiches
 
-Application web statique, responsive et sans backend permettant à l'équipe **NOUVELLE VISION** (Association des Étudiants de Nikki, section Abomey-Calavi) de générer deux types d'affiches au format exact **1080 × 1350 px** :
+Application web statique, responsive et sans backend permettant à l'équipe **NOUVELLE VISION** (Association des Étudiants de Nikki, section Abomey-Calavi) de générer deux profils d'affiches au format exact **1080 × 1350 px**, sur une seule et même composition graphique :
 
 - **Membre du bureau** : photo obligatoire, nom, prénoms, poste convoité.
 - **Je soutiens l'équipe** : photo facultative (initiales sinon), nom, prénoms, profession et texte exact « Je soutiens l'équipe NOUVELLE VISION ».
@@ -18,7 +18,7 @@ index.html                  Page unique (accueil, générateur, explications de 
 assets/css/style.css        Design system responsive, mobile-first
 assets/js/config.js         Textes, couleurs, postes, professions, URL publique
 assets/js/app.js            Interface, validations, recadrage, export, partage
-assets/js/poster.js         Moteur Canvas : deux compositions 1080 × 1350
+assets/js/poster.js         Moteur Canvas : un modèle unique 1080 × 1350 pour les deux profils
 assets/images/              Logos officiels + favicon
 vercel.json                 Configuration statique Vercel
 ```
@@ -49,7 +49,7 @@ Pour une URL de partage correcte (WhatsApp, Facebook), utilisez un serveur HTTP 
 
 ## Identité visuelle et logos
 
-Le logo principal `assets/images/logo-nouvelle-vision.png` est intégré tel quel sur la page d'accueil, dans l'en-tête, dans le générateur, en pied de page et sur les deux modèles d'affiches. Il est dessiné en `contain` sur un panneau blanc : aucune déformation, aucun rognage, devise intacte. Le logo AEN reste secondaire et n'est pas utilisé dans les affiches.
+Le logo principal `assets/images/logo-nouvelle-vision.png` est intégré tel quel sur la page d'accueil, dans l'en-tête, dans le générateur, en pied de page et sur les deux profils d'affiches. Il est dessiné en `contain` sur un panneau blanc : aucune déformation, aucun rognage, devise intacte. Le logo AEN reste secondaire et n'est pas utilisé dans les affiches.
 
 Charte retenue (vert et blanc dominants, nuances relevées sur le logo) :
 
@@ -70,7 +70,7 @@ Tout est dans `assets/js/config.js` :
 
 - `site.slogan`, `site.motto`, `site.section` : textes officiels ;
 - `site.siteUrl` : URL publique canonique (facultatif) ;
-- `positions` : liste déroulante des postes du bureau ;
+- `positions` : liste déroulante des postes du bureau. Liste officielle de 7 options, dans cet ordre : `Vice-Président (01)`, `Secrétaire Général (01)`, `Trésorier Général Adjoint (01)`, `Organisateur (01)`, `Commissaire aux comptes 1`, `Commissaire aux comptes 2`, `Responsable chargé des affaires féminines (01)` ;
 - `professions` : suggestions de la saisie du formulaire de soutien ;
 - `theme` : palette de couleurs des affiches.
 
@@ -94,7 +94,7 @@ Le navigateur ne peut pas publier directement dans une story ou un statut à la 
 1. **Parcours membre** : choisir « Membre du bureau » → continuer → essayer de générer sans photo (message d'erreur attendu) → ajouter une photo → déplacer/zoomer dans la fenêtre de recadrage → appliquer → saisir nom, prénoms, poste → générer → vérifier l'aperçu → télécharger.
 2. **Parcours soutien** : revenir en arrière, choisir « Je soutiens l'équipe » → générer **sans photo** (initiales attendues) → vérifier la présence du texte exact → ajouter une photo puis la retirer → vérifier la mise à jour de l'aperçu.
 3. **Textes longs** : saisir un nom et une profession très longs ; vérifier qu'aucun texte ne déborde du cadre 1080 × 1350.
-4. **Export** : ouvrir le PNG téléchargé et vérifier ses dimensions (1080 × 1350), la netteté et la présence du logo NOUVELLE VISION sur les deux modèles.
+4. **Export** : ouvrir le PNG téléchargé et vérifier ses dimensions (1080 × 1350), la netteté et la présence du logo NOUVELLE VISION sur les deux profils.
 5. **Partage mobile** : sur Android/iOS, tester « Partager depuis mon appareil » (feuille système avec image) ; sur ordinateur, vérifier le repli vers le téléchargement.
 6. **Réseaux sociaux** : tester WhatsApp et Facebook (nouvel onglet avec message prérempli et URL du site), puis « Copier le message ».
 7. **Responsive** : vérifier 320 px, 390 px, 768 px et desktop ; aucun débordement horizontal.

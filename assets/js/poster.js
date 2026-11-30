@@ -1,8 +1,7 @@
 /*
  * NOUVELLE VISION — Moteur de rendu Canvas
- * Deux compositions 1080 x 1350 px, charte vert et blanc.
- * Le logo NOUVELLE VISION est dessiné à partir du fichier officiel,
- * sans déformation, sans recadrage, sur un fond blanc dédié.
+ * UN SEUL modèle graphique 1080 x 1350 px pour les deux profils.
+ * Charte vert et blanc, logo officiel dessiné sans déformation.
  */
 (function (global) {
   'use strict';
@@ -14,7 +13,6 @@
 
   var GREEN = C.green || '#0B6B35';
   var DEEP = C.greenDeep || '#01451F';
-  var BRIGHT = C.greenBright || '#0F9B55';
   var MINT = C.lightGreen || '#8FE0A6';
   var PALE = C.paleGreen || '#EAF7EE';
   var WHITE = C.white || '#FFFFFF';
@@ -38,7 +36,7 @@
   function getLogos() {
     if (!logoCache) {
       var assets = (global.NV_CONFIG && global.NV_CONFIG.assets) || {};
-      // Le logo NOUVELLE VISION est prioritaire ; l'AEN reste facultatif.
+      // Le logo NOUVELLE VISION est le seul utilisé sur les affiches.
       logoCache = loadImage(assets.logoNv).then(function (nv) {
         return { nv: nv };
       });
@@ -86,16 +84,30 @@
     }
   }
 
-  function fitFontSize(ctx, text, maxWidth, maxSize, minSize, fontFamily, weight) {
-    var size = maxSize;
+  function truncateToWidth(ctx, text, maxWidth) {
     var value = String(text || '');
-    while (size > minSize) {
-      ctx.font = (weight || 'bold') + ' ' + size + 'px ' + fontFamily;
-      if (ctx.measureText(value).width <= maxWidth) { break; }
-      size -= 2;
+    if (ctx.measureText(value).width <= maxWidth) { return value; }
+    var out = value;
+    while (out.length > 1 && ctx.measureText(out + '…').width > maxWidth) {
+      out = out.slice(0, -1);
     }
-    ctx.font = (weight || 'bold') + ' ' + size + 'px ' + fontFamily;
-    return size;
+    return out.replace(/\s+$/, '') + '…';
+  }
+
+  /**
+   * Ajuste la taille d'une ligne puis, si nécessaire, la tronque proprement.
+   * Retourne le texte réellement dessiné pour que le rendu reste dans le cadre.
+   */
+  function fitText(ctx, text, maxWidth, maxSize, minSize, fontFamily, weight) {
+    var style = weight || 'bold';
+    var value = String(text || '');
+    var size = maxSize;
+    ctx.font = style + ' ' + size + 'px ' + fontFamily;
+    while (size > minSize && ctx.measureText(value).width > maxWidth) {
+      size -= 2;
+      ctx.font = style + ' ' + size + 'px ' + fontFamily;
+    }
+    return { text: truncateToWidth(ctx, value, maxWidth), size: size };
   }
 
   function wrapLines(ctx, text, maxWidth, maxLines) {
@@ -134,7 +146,7 @@
     }
   }
 
-  /** Logo officiel : proportion respectée, aucun rognage, fond blanc dédié. */
+  /** Logo officiel : proportions respectées, aucun rognage, panneau blanc. */
   function drawLogoPanel(ctx, logo, x, y, box) {
     fillRoundRect(ctx, x, y, box, box, Math.round(box * 0.16), WHITE, MINT, 3);
     if (usable(logo)) {
@@ -196,24 +208,22 @@
     ctx.restore();
   }
 
-  function drawPhoto(ctx, photo, x, y, w, h, options) {
+  /** Traitement photo identique pour les deux profils. */
+  function drawPhoto(ctx, photo, data, x, y, w, h) {
+    var radius = 32;
     ctx.save();
-    roundRect(ctx, x, y, w, h, options.radius || 30);
-    ctx.fillStyle = options.placeholder || PALE;
+    roundRect(ctx, x, y, w, h, radius);
+    ctx.fillStyle = PALE;
     ctx.fill();
     ctx.clip();
     if (usable(photo)) {
       drawImageCover(ctx, photo, x, y, w, h);
-    } else if (options.monogramData) {
-      drawMonogram(ctx, options.monogramData, x, y, Math.min(w, h));
     } else {
-      ctx.fillStyle = DEEP;
-      ctx.textAlign = 'center';
-      ctx.font = '22px ' + SANS;
-      ctx.fillText('Votre photo', x + w / 2, y + h / 2);
+      var size = Math.min(w, h) * 0.72;
+      drawMonogram(ctx, data, x + (w - size) / 2, y + (h - size) / 2, size);
     }
     ctx.restore();
-    fillRoundRect(ctx, x, y, w, h, options.radius || 30, null, options.border || GREEN, options.borderWidth || 6);
+    fillRoundRect(ctx, x, y, w, h, radius, null, GREEN, 7);
   }
 
   function drawCornerAccents(ctx, x, y, w, h, color) {
@@ -235,9 +245,14 @@
   }
 
   /* ----------------------------------------------------------------------
-     Modèle 1 : membre du bureau — bandeau vert, portrait central, fond blanc
+     MODÈLE UNIQUE — identique pour les membres du bureau et les soutiens.
+     Seuls les contenus des champs changent :
+       - sous-titre : candidature (membre) ou profession (soutien) ;
+       - pastille   : poste convoité (membre) ou déclaration de soutien.
      ---------------------------------------------------------------------- */
-  function drawMemberPoster(ctx, data, logos, photo) {
+  function drawPoster(ctx, data, logos, photo) {
+    var isSupport = data.role === 'soutien';
+
     ctx.fillStyle = WHITE;
     ctx.fillRect(0, 0, W, H);
 
@@ -277,170 +292,48 @@
     ctx.save();
     ctx.textAlign = 'left';
     ctx.fillStyle = GREEN;
-    ctx.font = 'bold 20px ' + SANS;
-    ctx.fillText('CANDIDATURE — BUREAU DE L’AEN', 100, 250);
+    ctx.font = 'bold 19px ' + SANS;
+    ctx.fillText('ÉQUIPE NOUVELLE VISION · AEN ABOMEY-CALAVI', 100, 258);
     ctx.restore();
 
-    var px = 170, py = 272, pw = 740, ph = 780;
+    var px = 200, py = 280, pw = 680, ph = 760;
     fillRoundRect(ctx, px + 18, py + 18, pw, ph, 32, PALE, null);
-    drawPhoto(ctx, photo, px, py, pw, ph, {
-      radius: 32,
-      border: GREEN,
-      borderWidth: 7,
-      placeholder: PALE
-    });
+    drawPhoto(ctx, photo, data, px, py, pw, ph);
     drawCornerAccents(ctx, px - 12, py - 12, pw + 24, ph + 24, MINT);
 
-    fitFontSize(ctx, fullName(data), 880, 64, 34, SERIF, 'bold');
+    var nameFit = fitText(ctx, fullName(data), 860, 62, 28, SERIF, 'bold');
     ctx.fillStyle = DEEP;
     ctx.textAlign = 'center';
-    ctx.fillText(fullName(data), W / 2, 1132);
+    ctx.fillText(nameFit.text, W / 2, 1105);
 
-    var position = String(data.position || 'Membre du bureau');
-    ctx.font = 'bold 29px ' + SANS;
-    var pillWidth = Math.min(900, ctx.measureText(position).width + 90);
-    fillRoundRect(ctx, (W - pillWidth) / 2, 1156, pillWidth, 58, 29, GREEN, MINT, 3);
+    var subline = isSupport
+      ? String(data.profession || 'Étudiant(e)')
+      : "Candidat(e) au bureau de l'AEN";
+    var subFit = fitText(ctx, subline, 860, 26, 16, SANS, 'bold');
+    ctx.fillStyle = GREEN;
+    ctx.fillText(subFit.text, W / 2, 1148);
+
+    var badgeText = isSupport
+      ? "Je soutiens l'équipe NOUVELLE VISION"
+      : String(data.position || 'Membre du bureau');
+    var badgeFit = fitText(ctx, badgeText, 820, 30, 16, SANS, 'bold');
+    var pillWidth = Math.min(900, ctx.measureText(badgeFit.text).width + 80);
+    fillRoundRect(ctx, (W - pillWidth) / 2, 1170, pillWidth, 58, 29, GREEN, MINT, 3);
     ctx.fillStyle = WHITE;
-    ctx.fillText(position, W / 2, 1195);
+    ctx.fillText(badgeFit.text, W / 2, 1209);
 
     ctx.font = '20px ' + SANS;
     var slogan = wrapLines(ctx, SITE.slogan, 900, 2);
-    drawLinesCentered(ctx, slogan, 0, W, 1252, 27, DEEP);
+    drawLinesCentered(ctx, slogan, 0, W, 1266, 27, DEEP);
 
     ctx.fillStyle = MINT;
-    ctx.fillRect(80, 1300, 920, 3);
+    ctx.fillRect(80, 1312, 920, 3);
     ctx.textAlign = 'left';
     ctx.font = '16px ' + SANS;
     ctx.fillStyle = GREEN;
-    ctx.fillText(SITE.motto, 80, 1330);
+    ctx.fillText(SITE.motto, 80, 1340);
     ctx.textAlign = 'right';
-    ctx.fillText(SITE.section, 1000, 1330);
-  }
-
-  /* ----------------------------------------------------------------------
-     Modèle 2 : soutien — bandeau vert latéral, bloc de déclaration, fond blanc
-     ---------------------------------------------------------------------- */
-  function drawSupportPoster(ctx, data, logos, photo) {
-    ctx.fillStyle = WHITE;
-    ctx.fillRect(0, 0, W, H);
-
-    var panel = ctx.createLinearGradient(0, 0, 340, H);
-    panel.addColorStop(0, GREEN);
-    panel.addColorStop(1, DEEP);
-    ctx.fillStyle = panel;
-    ctx.fillRect(0, 0, 340, H);
-
-    ctx.save();
-    ctx.globalAlpha = 0.14;
-    ctx.fillStyle = MINT;
-    ctx.beginPath(); ctx.arc(330, 470, 170, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(0, 1080, 190, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-
-    drawLogoPanel(ctx, logos.nv, 60, 60, 220);
-
-    ctx.save();
-    ctx.textAlign = 'left';
-    ctx.fillStyle = WHITE;
-    ctx.font = 'bold 30px ' + SANS;
-    ctx.fillText('AEN', 60, 352);
-    ctx.fillStyle = MINT;
-    ctx.font = 'bold 16px ' + SANS;
-    ctx.fillText('SECTION ABOMEY-CALAVI', 60, 384);
-    ctx.translate(72, 920);
-    ctx.rotate(-Math.PI / 2);
-    ctx.fillStyle = 'rgba(255,255,255,.45)';
-    ctx.font = 'bold 20px ' + SANS;
-    ctx.textAlign = 'center';
-    ctx.fillText('NOUVELLE VISION', 0, 0);
-    ctx.restore();
-
-    ctx.save();
-    ctx.textAlign = 'left';
-    ctx.fillStyle = GREEN;
-    ctx.font = 'bold 20px ' + SANS;
-    ctx.fillText('CAMPAGNE DE SOUTIEN', 400, 122);
-    ctx.restore();
-
-    var px = 400, py = 160, pw = 270, ph = 338;
-    if (usable(photo)) {
-      drawPhoto(ctx, photo, px, py, pw, ph, {
-        radius: 24,
-        border: GREEN,
-        borderWidth: 6,
-        placeholder: PALE
-      });
-    } else {
-      drawMonogram(ctx, data, px, py, Math.min(pw, ph));
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(px + pw / 2, py + ph / 2, Math.min(pw, ph) / 2, 0, Math.PI * 2);
-      ctx.lineWidth = 6;
-      ctx.strokeStyle = GREEN;
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    ctx.save();
-    ctx.textAlign = 'left';
-    fitFontSize(ctx, fullName(data), 310, 38, 23, SERIF, 'bold');
-    ctx.fillStyle = DEEP;
-    ctx.fillText(fullName(data), 710, 250);
-
-    var profession = String(data.profession || 'Étudiant(e)');
-    fitFontSize(ctx, profession, 310, 25, 18, SANS, 'bold');
-    ctx.fillStyle = GREEN;
-    ctx.fillText(profession, 710, 302);
-
-    ctx.fillStyle = MINT;
-    ctx.fillRect(710, 336, 100, 5);
-    ctx.fillStyle = DEEP;
-    ctx.font = '18px ' + SANS;
-    ctx.fillText('Engagement · AEN Abomey-Calavi', 710, 378);
-    ctx.restore();
-
-    fillRoundRect(ctx, 400, 550, 620, 300, 28, GREEN, MINT, 3);
-    ctx.save();
-    ctx.fillStyle = 'rgba(255,255,255,.55)';
-    ctx.font = 'bold 90px ' + SERIF;
-    ctx.textAlign = 'left';
-    ctx.fillText('“', 430, 622);
-
-    ctx.font = 'bold 36px ' + SERIF;
-    var statementLines = wrapLines(ctx, "Je soutiens l'équipe NOUVELLE VISION", 530, 3);
-    var startY = 700 - (statementLines.length - 1) * 27;
-    ctx.textAlign = 'center';
-    ctx.fillStyle = WHITE;
-    for (var s = 0; s < statementLines.length; s++) {
-      ctx.fillText(statementLines[s], 710, startY + s * 54);
-    }
-    ctx.restore();
-
-    ctx.save();
-    ctx.textAlign = 'left';
-    ctx.font = '20px ' + SANS;
-    var lines = wrapLines(ctx, SITE.slogan, 620, 2);
-    ctx.fillStyle = DEEP;
-    for (var j = 0; j < lines.length; j++) {
-      ctx.fillText(lines[j], 400, 930 + j * 29);
-    }
-    ctx.fillStyle = MINT;
-    ctx.fillRect(400, 1008, 620, 3);
-    ctx.font = '18px ' + SANS;
-    ctx.fillStyle = GREEN;
-    ctx.fillText(SITE.motto, 400, 1078);
-    ctx.fillStyle = DEEP;
-    ctx.fillText(SITE.section, 400, 1118);
-    ctx.restore();
-
-    ctx.fillStyle = GREEN;
-    ctx.fillRect(0, 1300, W, 50);
-    ctx.fillStyle = WHITE;
-    for (var d = 60; d < W; d += 120) {
-      ctx.beginPath();
-      ctx.arc(d, 1325, 5, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    ctx.fillText(SITE.section, 1000, 1340);
   }
 
   /**
@@ -457,20 +350,13 @@
     ctx.textBaseline = 'alphabetic';
 
     var normalized = data || {};
-    var role = normalized.role === 'soutien' ? 'soutien' : 'bureau';
 
     // Les images (logo + photo) sont chargées avant tout dessin et avant export.
     return Promise.all([
       getLogos(),
       imageFromSource(normalized.photo)
     ]).then(function (results) {
-      var logos = results[0];
-      var photo = results[1];
-      if (role === 'soutien') {
-        drawSupportPoster(ctx, normalized, logos, photo);
-      } else {
-        drawMemberPoster(ctx, normalized, logos, photo);
-      }
+      drawPoster(ctx, normalized, results[0], results[1]);
       return canvas;
     });
   }
